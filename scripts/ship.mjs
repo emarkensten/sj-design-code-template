@@ -14,6 +14,7 @@
 
 import { copyFileSync, existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename } from "node:path";
+import { checkShare, printShare } from "./lib/share-check.mjs";
 import { TEMPLATE_REPO, cleanGhEnv, exec, linkedProject, repoSlug, run, say, step, vercel } from "./lib/util.mjs";
 
 const argv = process.argv.slice(2);
@@ -29,6 +30,10 @@ if (!argv.includes("--no-check")) {
     process.exit(1);
   }
   say("Inga fel.");
+
+  const share = existsSync("delning.json") ? JSON.parse(readFileSync("delning.json", "utf8")) : {};
+  if (!share.name || share.name === "SJ prototyp")
+    say("Obs: delning.json har fortfarande mallens namn, och det syns när länken delas. Byt namn och beskrivning och kör npm run delning.");
 
   step("Kontrollerar den byggda sidan");
   if (!exec("node", ["scripts/smoke.mjs"])) {
@@ -141,6 +146,15 @@ const alias = branch === "main" ? productionAlias(url) : null;
 const brokenApi = await checkApi(alias ?? url);
 say(`\nKlart! ${branch === "main" ? "Länken att dela" : "Förhandsvisning av branchen"}:\n  ${alias ?? url}`);
 if (alias) say(`(Den här versionen: ${url})`);
+// Förhandsvisningen som Slack, Teams och LinkedIn ser den. Bara huvudlänken: Vercels
+// förhandslänkar ligger ofta bakom Vercels inloggning, som robotarna inte kommer förbi.
+if (alias) {
+  try {
+    printShare(await checkShare(alias, { published: true }), "Förhandsvisningen när länken delas");
+  } catch (error) {
+    say(`Kunde inte kontrollera förhandsvisningen (${error.message}).`);
+  }
+}
 if (brokenApi.length) {
   say(`\nVARNING: sidan är publicerad, men ${brokenApi.join(", ")} svarar med serverfel.`);
   say("Be Claude läsa Vercels loggar (Vercel-MCP:n get_runtime_logs, eller npx vercel logs).");

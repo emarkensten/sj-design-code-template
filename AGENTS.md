@@ -277,6 +277,7 @@ Ett vanligt fel. Komponenter med en inre klickyta hamnar indragna i förhålland
 4. Lägg exempeldata i `src/data/<område>.ts`, enligt `src/data/README.md`: påhittad, relativ till idag och med minst ett undantagsfall.
 5. Länka till sidan, till exempel från startsidan med en `List` och `ListItemButton component={RouterLink}`.
 6. Lägg till sidans kärnflöde i `flows.json` (se "Kontroller").
+   - **Första vyn i en ny prototyp:** byt namn och beskrivning i `delning.json` och kör `npm run delning` (se "Delning").
 7. Kör `npm run typecheck` och `npm run verify`, och titta på sidan i mobil och desktop, i ljust och mörkt läge.
 
 ## Titta på resultatet
@@ -317,6 +318,19 @@ Före en publicering eller merge granskar du på tre sätt: kod (`code-review`),
 
 Rör ändringen `api/`, en databas, inloggning eller nycklar: kör också den inbyggda skillen **`security-review`**. Fråga inte först, inte heller vid ett autonomt bygge. Berätta i en mening med vardagsord vad som hittades och rättades. Fynd som kräver ett beslut av designern tar du upp med hen.
 
+
+## Delning: länken ska se färdig ut
+
+Det första många ser av en prototyp är förhandsvisningen när länken klistras in i Teams, Slack, LinkedIn, iMessage, WhatsApp eller ett mejl, och ikonen när den läggs på hemskärmen. Mallen gör det mesta:
+
+- **`delning.json`** har prototypens namn, en mening om vad den hjälper resenären med (högst cirka 90 tecken, ur *Product Purpose* i `PRODUCT.md`), alt-text och färg. Byt mallens namn och beskrivning direkt när prototypen får sin första vy: "SJ prototyp" syns annars för alla som får länken.
+- **`npm run delning`** gör delningsbilden `public/og.png` (1200×630: SJ:s logga, namnet och beskrivningen i SJ Sans på SJ-grönt, allt inom den mittersta kvadraten, som Slack, WhatsApp och iMessage beskär till). `-- --ikoner` gör om ikonerna (favicon.ico, icon.svg, iPhone och Android). Kör dev-servern sparas bilden också hel, som kvadrat och liten i `screenshots/delning/`: lägg dem i chatten.
+- **`scripts/lib/share-vite.ts`** lägger in titel, beskrivning, og- och twitter-taggar, ikoner och manifest i `index.html` med hela adresser till den publicerade sidan (Vercels adress, eller `SITE_URL` för en egen domän). Skriv inte de taggarna i `index.html` för hand.
+- **Inte i sökmotorer, men fin delning:** `noindex` i metataggen och `X-Robots-Tag` i `vercel.json`, och `public/robots.txt` släpper in alla robotar. LinkedIn följer robots.txt, så den får aldrig säga `Disallow: /`.
+- **Inget konfidentiellt** i namnet, beskrivningen eller bilden. De syns för alla som har länken.
+- **Kontroll:** `npm run verify` och `npm run smoke` stoppar om titel, delningsbild, ikoner eller manifest saknas. `npm run ship` läser den publicerade huvudlänken som Slack gör efteråt. Före kund: klistra in länken i [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) och skicka den till dig själv i Slack eller Teams (lägg till `?v=2` om plattformen visar en gammal förhandsvisning).
+- **Förhandslänkar på Vercel** (`variant-`, `preview-`) ligger ofta bakom Vercels inloggning. Då ser robotarna ingenting: dela huvudlänken med kunder.
+- Alla sidor delar samma `index.html`, så en undersida får prototypens kort. Behöver en sida ett eget kort: säg det till designern, det kräver en egen lösning.
 
 ## Spara, publicera och dela
 
@@ -404,6 +418,7 @@ Följ mallen i filen: datum, vad som hände, hur det löstes och ett förslag. H
 | `npm run screenshots -- / "Knapptext"` | Klickar igenom ett flöde och sparar skärmdumpar i `screenshots/` (`--safari` för Safaris motor) |
 | `npm run verify` | Spelar upp kärnflödena i `flows.json` mot dev-servern (`--full` för skarp nivå, `"Namn"` för ett flöde) |
 | `npm run ios-check -- / /sida` | Öppnar sidorna i riktig Safari i iOS-simulatorn (Xcode), annars WebKit som iPhone |
+| `npm run delning` | Gör delningsbilden ur `delning.json` (`-- --ikoner` också ikonerna) och kontrollerar det som syns när länken delas (`-- --url` för den publicerade länken) |
 | `npm run smoke` | Bygger och öppnar den byggda sidan headless och spelar upp `flows.json`. Stoppar vid tom sida, konsolfel eller ett trasigt flöde |
 | `npm run env:check` | Visar vilka variabler i `.env.local` och miljön som finns, utan att visa värdena |
 | `npm run ship -- "meddelande"` | Kontrollerar koden och den byggda sidan, sparar, hämtar andras ändringar, laddar upp och publicerar på Vercel. Skriver ut länken |
@@ -423,8 +438,9 @@ src/
   data/                     påhittad exempeldata (README: delat tillstånd mellan sidor)
   theme/ThemeProvider.tsx   SJ-temat, ljust/mörkt/högkontrast
   i18n/sv.ts                alla texter i gränssnittet
-public/                  ikoner, manifest och delningsbild (platshållare, byts per prototyp)
-index.html               titel, metadata för delning och hemskärm (platshållare)
+public/                  ikoner, delningsbild (og.png) och robots.txt, gjorda av npm run delning
+delning.json             namn och beskrivning som syns när länken delas (npm run delning)
+index.html               sidans skal; delningstaggarna läggs in av scripts/lib/share-vite.ts
 DESIGN.md                SJ:s visuella regler (läses av impeccable och av dig)
 PRODUCT.md               vem prototypen är för och varför (fylls i per prototyp)
 flows.json               prototypens kärnflöden, som npm run verify spelar upp

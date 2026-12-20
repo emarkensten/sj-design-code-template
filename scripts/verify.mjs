@@ -26,6 +26,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { findOwnDevServer, launchBrowser, slug } from "./lib/browser.mjs";
 import { newContext, runStep, schemeName, viewports } from "./lib/flow.mjs";
+import { checkShare } from "./lib/share-check.mjs";
 
 const argv = process.argv.slice(2);
 const urlIndex = argv.indexOf("--url");
@@ -144,6 +145,18 @@ if (full) {
   }
 } else {
   notChecked.push("mörkt läge, desktop, Safari och iOS-simulatorn (kör npm run verify -- --full)");
+}
+
+// Delningen: titel, beskrivning, delningsbild, ikoner och manifest (npm run delning).
+if (!only.length) {
+  try {
+    const share = await checkShare(base);
+    for (const e of share.errors) failures.push({ flow: "Delning", run: "länken", step: "-", error: e, file: "npm run delning" });
+    for (const w of share.warnings) warnings.push(`Delning: ${w}`);
+    if (!share.errors.length) checked.push(`delningen (${share.ok.join(", ")})`);
+  } catch (error) {
+    notChecked.push(`delningen (${error.message})`);
+  }
 }
 
 console.log("\n────────────────────────────────────────");

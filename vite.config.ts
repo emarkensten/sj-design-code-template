@@ -3,6 +3,7 @@ import { Readable } from "node:stream";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { createServer, defineConfig, loadEnv, type Plugin, type ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react";
+import { shareTags } from "./scripts/lib/share-vite";
 
 // Alla installerade SJ-paket. Vite förbereder dem när dev-servern startar, i stället
 // för mitt i en session första gången ett nytt paket importeras. Det senare laddar
@@ -135,7 +136,7 @@ const host = (url: string) => {
 };
 
 export default defineConfig({
-  plugins: [react(), apiRoutes()],
+  plugins: [react(), apiRoutes(), shareTags()],
   build: {
     // SJ:s tågillustrationer gör paketet stort. Väntat för en prototyp.
     chunkSizeWarningLimit: 3000,

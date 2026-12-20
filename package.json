@@ -18,6 +18,7 @@
     "skills:sync": "node scripts/skills-sync.mjs",
     "template:update": "node scripts/template-update.mjs",
     "screenshots": "node scripts/screenshots.mjs",
+    "delning": "node scripts/delning.mjs",
     "smoke": "node scripts/smoke.mjs",
     "verify": "node scripts/verify.mjs",
     "ios-check": "node scripts/ios-check.mjs",
