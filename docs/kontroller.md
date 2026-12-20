@@ -15,6 +15,7 @@ Till kodagenten. Läs ändringen (`git diff`, och nya filer med `git status`) oc
 | Nya eller ändrade texter i gränssnittet | I `src/i18n/sv.ts`, korta och konkreta, du-form, inga tankstreck (Sanity: `ux-writing`). |
 | Animationer | Bara `transform` och `opacity`, och vyn fungerar med reducerad rörelse. |
 | Namn, adresser, bokningsnummer eller biljettnummer i `src/data/` | Påhittade? Riktiga kund- eller persondata: stanna och fråga (se "Konfidentialitet" i AGENTS.md). |
+| `delning.json`, `index.html`, `public/` eller en ny prototyps första vy | Namn och beskrivning är prototypens, inte mallens. Kör `npm run delning` och titta på bilderna i `screenshots/delning/` (hel, kvadrat, liten). |
 | Ett nytt eller ändrat kärnflöde | Flödet finns i `flows.json` och `npm run verify` går igenom. |
 
 ## Hålla listan användbar

@@ -1,0 +1,5 @@
+# Alla robotar får läsa sidan, så att länken får förhandsvisning i LinkedIn, Slack, Teams
+# och andra (LinkedIn följer den här filen). Sökmotorerna hålls borta med noindex i stället
+# (metataggen och X-Robots-Tag i vercel.json).
+User-agent: *
+Allow: /

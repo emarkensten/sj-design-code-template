@@ -5,7 +5,7 @@ Till kodagenten. Grunderna står i AGENTS.md ("Spara, publicera och dela"). Här
 ## `npm run ship`
 
 - **Krockar ändringarna** med något en kollega, Claude på webben eller `@claude` laddat upp, stannar skriptet utan att något går förlorat. Lös konflikten, kör `npm run typecheck` och kör `ship` igen.
-- **Första publiceringen:** fyll i namn och beskrivning i `index.html` (`<title>`, `description`, `og:*`, `apple-mobile-web-app-title`) och i `public/manifest.webmanifest`, och sätt `og:image` till den fulla adressen (`https://<länken>/og.png`), annars visar Teams och Slack ingen bild. Byt gärna `public/og.png` mot en skärmdump av prototypen (1200×630). Ersätt också README (se "README och dokument" i AGENTS.md).
+- **Första publiceringen:** byt namn och beskrivning i `delning.json` och kör `npm run delning`, så får länken rätt titel, beskrivning och delningsbild i Teams och Slack (se "Delning" i AGENTS.md). Ersätt också README (se "README och dokument" i AGENTS.md).
 - **Lägga på hemskärmen:** be användarna öppna länken i Safari (iPhone) eller Chrome (Android). I appars inbyggda webbläsare, till exempel Messenger och Teams, går det inte att installera.
 - **Ny version:** den som har prototypen på hemskärmen kan se den gamla versionen tills appen stängts helt. Säg det när du delar en uppdatering med en grupp som redan använder prototypen.
 - **Första gången** skapas ett privat repo på designerns github.com-konto och ett projekt på Vercel. En prototyp som klonats direkt från mallen pekar på mallens repo. Skriptet publicerar aldrig dit, utan skapar ett eget.
